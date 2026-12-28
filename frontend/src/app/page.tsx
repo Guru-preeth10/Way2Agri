@@ -130,7 +130,8 @@ export default function HomePage() {
           </h1>
           <p className="mt-2 text-sm text-[#4B5D52] sm:text-base">
             12-month outlook from a blend of last price and AR(1) mean
-            reversion, with empirical 80% error bands.
+            reversion, with nominal 80% error bands (actual coverage in testing
+            was lower).
           </p>
         </header>
 

@@ -95,13 +95,16 @@ export default function PriceChart({ history, forecast }: PriceChartProps) {
     const rawMax = Math.max(...values);
     const pad = (rawMax - rawMin) * 0.08 || 100;
     const lo = Math.floor((rawMin - pad) / 1000) * 1000;
-    const hi = Math.ceil((rawMax + pad) / 1000) * 1000;
-    const step = Math.max(1000, Math.round((hi - lo) / 4 / 500) * 500);
+    const targetHi = Math.ceil((rawMax + pad) / 1000) * 1000;
+    const step = Math.max(1000, Math.round((targetHi - lo) / 4 / 500) * 500);
     const ticks: number[] = [];
-    for (let v = lo; v <= hi; v += step) {
+    let v = lo;
+    while (v < targetHi) {
       ticks.push(v);
+      v += step;
     }
-    return { minVal: lo, maxVal: ticks[ticks.length - 1] ?? hi, yTicks: ticks };
+    ticks.push(v);
+    return { minVal: lo, maxVal: v, yTicks: ticks };
   }, [combined]);
 
   const width = 920;
